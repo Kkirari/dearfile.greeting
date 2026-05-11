@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir *)",
+      "PowerShell(Get-ChildItem 'C:\\\\Users\\\\kanki\\\\.claude\\\\projects\\\\' -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })",
+      "PowerShell(Get-ChildItem 'C:\\\\Users\\\\kanki\\\\.claude\\\\projects\\\\D--workinghard-dearfile-greeting\\\\memory\\\\' -ErrorAction SilentlyContinue | ForEach-Object { $_.Name }; Get-ChildItem 'C:\\\\Users\\\\kanki\\\\.claude\\\\projects\\\\D--workinghard-liff-DearFile\\\\' -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })",
+      "PowerShell(Get-ChildItem 'C:\\\\Users\\\\kanki\\\\.claude\\\\projects\\\\D--workinghard-liff-DearFile\\\\memory\\\\' -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })",
+      "PowerShell(Get-ChildItem 'D:\\\\workinghard\\\\' -Directory -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })",
+      "PowerShell(Get-ChildItem 'D:\\\\workinghard\\\\liff' | ForEach-Object { $_.Name })",
+      "PowerShell(Get-ChildItem 'D:\\\\workinghard\\\\liff\\\\DearFile' | ForEach-Object { $_.Name })",
+      "PowerShell(Get-ChildItem 'D:\\\\workinghard\\\\liff\\\\DearFile\\\\app' | ForEach-Object { $_.Name }; Write-Output '---'; Get-ChildItem 'D:\\\\workinghard\\\\liff\\\\DearFile\\\\components' -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })",
+      "PowerShell(Get-ChildItem 'D:\\\\workinghard\\\\dearfile.greeting' -Force | ForEach-Object { $_.Name })"
+    ]
+  }
+}
