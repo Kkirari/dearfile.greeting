@@ -1,26 +1,184 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Design tokens ──────────────────────────────────────────────────────────
+ * Mirrors the DearFile LIFF app palette. Warm cream paper-tone palette with a
+ * single lavender-mauve accent and one warm clay accent reserved for postage.
+ */
+@theme {
+  --color-paper:        #f4f3ee;   /* page background — warm cream */
+  --color-paper-deep:   #ece9df;   /* slightly recessed surfaces */
+  --color-ink:          #4a4036;   /* primary text */
+  --color-ink-soft:     #6b5e52;   /* body copy */
+  --color-card:         #fbfaf6;   /* elevated surfaces */
+  --color-line:         #e0d8cc;   /* borders */
+  --color-muted:        #b0a396;   /* secondary text */
+  --color-accent:       #9b869c;   /* lavender-mauve — the brand */
+  --color-accent-deep:  #6f5b72;   /* deeper variant for contrast */
+  --color-accent-soft:  #efe8ee;   /* lavender wash */
+  --color-postage:      #b8553f;   /* postal stamp clay — single sharp accent */
+  --color-stitch:       #cabba9;   /* dotted "envelope" stitch lines */
+
+  --color-dark-paper:   #1c1a18;
+  --color-dark-ink:     #e8ddd4;
+  --color-dark-card:    #252220;
+  --color-dark-line:    #3a3430;
+  --color-dark-muted:   #8c7f74;
+
+  --font-sans: var(--font-sarabun), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), "Sarabun", ui-serif, Georgia, serif;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-2xl: 2.25rem;
+
+  --shadow-paper: 0 1px 0 rgba(74, 64, 54, 0.04), 0 18px 40px -28px rgba(74, 64, 54, 0.25);
+  --shadow-stamp: 0 14px 30px -16px rgba(184, 85, 63, 0.45);
+  --shadow-card:  0 1px 0 rgba(74, 64, 54, 0.04), 0 10px 30px -22px rgba(74, 64, 54, 0.35);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ── Editorial type scale ──────────────────────────────────────────────────
+ * Serif display (Fraunces) for English headlines paired with Sarabun for body
+ * and Thai. The :lang(th) variant swaps display lines to Sarabun extrabold so
+ * Thai never falls back to Latin glyphs in a serif face.
+ */
+.t-eyebrow  { font-size: 11px; line-height: 1.3;  font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+.t-caption  { font-size: 12px; line-height: 1.4;  font-weight: 500; }
+.t-body     { font-size: 15px; line-height: 1.6;  font-weight: 500; }
+.t-lede     { font-size: 18px; line-height: 1.55; font-weight: 500; }
+.t-strong   { font-size: 18px; line-height: 1.3;  font-weight: 700; }
+.t-title    { font-family: var(--font-display); font-size: clamp(26px, 3.4vw, 38px); line-height: 1.1;  font-weight: 500; letter-spacing: -0.018em; }
+.t-display  { font-family: var(--font-display); font-size: clamp(40px, 6.6vw, 84px); line-height: 0.98; font-weight: 400; letter-spacing: -0.028em; }
+.t-display-italic { font-style: italic; font-variation-settings: "SOFT" 100, "opsz" 144; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* Thai falls back to Sarabun extrabold; serif italics don't carry Thai. */
+:lang(th) .t-display,
+:lang(th) .t-title { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.012em; }
+:lang(th) .t-caption { font-size: 13px; }
+
+.tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "ss01"; }
+
+/* ── Body ───────────────────────────────────────────────────────────────────*/
+html, body { background: var(--color-paper); color: var(--color-ink); }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Paper warmth: two soft radial washes + a fine grain layer. */
+  background-image:
+    radial-gradient(ellipse 70% 50% at 12% 0%,  rgba(155, 134, 156, 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 92% 100%, rgba(184, 85, 63, 0.06) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(176, 163, 150, 0.05) 0%, transparent 70%);
+}
+
+/* Subtle paper grain overlaid on the whole document. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.29  0 0 0 0 0.25  0 0 0 0 0.21  0 0 0 0.10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.dark body { background: var(--color-dark-paper); color: var(--color-dark-ink); }
+.dark body::before { opacity: 0.22; mix-blend-mode: screen; }
+
+/* ── Decorative primitives ─────────────────────────────────────────────────*/
+
+/* Envelope stitch — dashed perimeter for hero card / contact card. */
+.stitch {
+  background-image:
+    repeating-linear-gradient(  0deg, var(--color-stitch) 0 6px, transparent 6px 12px),
+    repeating-linear-gradient( 90deg, var(--color-stitch) 0 6px, transparent 6px 12px),
+    repeating-linear-gradient(180deg, var(--color-stitch) 0 6px, transparent 6px 12px),
+    repeating-linear-gradient(270deg, var(--color-stitch) 0 6px, transparent 6px 12px);
+  background-size: 1px 100%, 100% 1px, 1px 100%, 100% 1px;
+  background-position: 0 0, 0 0, 100% 0, 0 100%;
+  background-repeat: no-repeat;
+}
+
+/* Postal stamp — serrated edges via radial-gradient mask. */
+.stamp {
+  --teeth: 6px;
+  -webkit-mask-image:
+    radial-gradient(circle at center, #000 calc(var(--teeth) - 1.5px), transparent var(--teeth));
+  -webkit-mask-size: calc(var(--teeth) * 2) calc(var(--teeth) * 2);
+  -webkit-mask-position: -1px -1px;
+  mask-image:
+    radial-gradient(circle at center, #000 calc(var(--teeth) - 1.5px), transparent var(--teeth));
+  mask-size: calc(var(--teeth) * 2) calc(var(--teeth) * 2);
+  mask-position: -1px -1px;
+}
+
+/* "Hand-stamped" rotation utility. */
+.tilt-l { transform: rotate(-2.6deg); }
+.tilt-r { transform: rotate(2.4deg); }
+
+/* Hairline rule with a centered round dot — section divider. */
+.rule-dotted {
+  display: flex; align-items: center; gap: 0.75rem;
+  color: var(--color-muted);
+}
+.rule-dotted::before,
+.rule-dotted::after {
+  content: ""; flex: 1; height: 1px;
+  background-image: linear-gradient(to right, var(--color-stitch) 50%, transparent 0);
+  background-size: 8px 1px;
+}
+
+/* ── Animations ────────────────────────────────────────────────────────────*/
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50%      { transform: translateY(-6px) rotate(var(--r, 0deg)); }
+}
+@keyframes shimmer-postmark {
+  0%, 100% { opacity: 0.9; }
+  50%      { opacity: 1; }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 100; }
+  to   { stroke-dashoffset: 0; }
+}
+
+.rise         { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise-on-view { opacity: 0; transform: translateY(14px); transition: opacity .7s, transform .7s; transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+.rise-on-view.in-view { opacity: 1; transform: translateY(0); }
+.fade-in      { animation: fade-in 0.7s ease-out both; }
+.float-slow   { animation: float-slow 6s ease-in-out infinite; }
+.postmark     { animation: shimmer-postmark 4s ease-in-out infinite; }
+
+/* Stagger helpers */
+.delay-1 { animation-delay: 0.06s; transition-delay: 0.06s; }
+.delay-2 { animation-delay: 0.14s; transition-delay: 0.14s; }
+.delay-3 { animation-delay: 0.24s; transition-delay: 0.24s; }
+.delay-4 { animation-delay: 0.34s; transition-delay: 0.34s; }
+.delay-5 { animation-delay: 0.44s; transition-delay: 0.44s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .rise-on-view, .fade-in, .float-slow, .postmark { animation: none; transition: none; opacity: 1; transform: none; }
+}
+
+/* ── Small utilities ───────────────────────────────────────────────────────*/
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Focus ring — matches lavender accent */
+:where(a, button, [role="button"]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
 }

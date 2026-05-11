@@ -9,7 +9,17 @@
       "PowerShell(Get-ChildItem 'D:\\\\workinghard\\\\liff' | ForEach-Object { $_.Name })",
       "PowerShell(Get-ChildItem 'D:\\\\workinghard\\\\liff\\\\DearFile' | ForEach-Object { $_.Name })",
       "PowerShell(Get-ChildItem 'D:\\\\workinghard\\\\liff\\\\DearFile\\\\app' | ForEach-Object { $_.Name }; Write-Output '---'; Get-ChildItem 'D:\\\\workinghard\\\\liff\\\\DearFile\\\\components' -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })",
-      "PowerShell(Get-ChildItem 'D:\\\\workinghard\\\\dearfile.greeting' -Force | ForEach-Object { $_.Name })"
+      "PowerShell(Get-ChildItem 'D:\\\\workinghard\\\\dearfile.greeting' -Force | ForEach-Object { $_.Name })",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl *)",
+      "PowerShell(Get-NetTCPConnection *)",
+      "Bash(npx --yes tsc --noEmit)",
+      "Bash(npx *)",
+      "PowerShell(Get-ChildItem 'D:\\\\workinghard\\\\dearfile.greeting\\\\.agents\\\\skills\\\\impeccable' -ErrorAction SilentlyContinue | ForEach-Object { $_.Name }; Write-Output '---'; if \\(Test-Path 'D:\\\\workinghard\\\\dearfile.greeting\\\\.claude\\\\skills'\\) { Get-ChildItem 'D:\\\\workinghard\\\\dearfile.greeting\\\\.claude\\\\skills' -Force | ForEach-Object { \"$\\($_.Name\\) -> $\\($_.Target\\)\" } } else { 'no .claude/skills dir' })",
+      "PowerShell(Get-ChildItem 'D:\\\\workinghard\\\\dearfile.greeting\\\\.agents\\\\skills\\\\impeccable\\\\reference' -ErrorAction SilentlyContinue | ForEach-Object { $_.Name }; Write-Output '---'; Get-ChildItem 'D:\\\\workinghard\\\\dearfile.greeting\\\\.agents\\\\skills\\\\impeccable\\\\scripts' -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })",
+      "Bash(node \".agents/skills/impeccable/scripts/load-context.mjs\")",
+      "PowerShell(Remove-Item *)"
     ]
   }
 }
