@@ -19,7 +19,13 @@
       "PowerShell(Get-ChildItem 'D:\\\\workinghard\\\\dearfile.greeting\\\\.agents\\\\skills\\\\impeccable' -ErrorAction SilentlyContinue | ForEach-Object { $_.Name }; Write-Output '---'; if \\(Test-Path 'D:\\\\workinghard\\\\dearfile.greeting\\\\.claude\\\\skills'\\) { Get-ChildItem 'D:\\\\workinghard\\\\dearfile.greeting\\\\.claude\\\\skills' -Force | ForEach-Object { \"$\\($_.Name\\) -> $\\($_.Target\\)\" } } else { 'no .claude/skills dir' })",
       "PowerShell(Get-ChildItem 'D:\\\\workinghard\\\\dearfile.greeting\\\\.agents\\\\skills\\\\impeccable\\\\reference' -ErrorAction SilentlyContinue | ForEach-Object { $_.Name }; Write-Output '---'; Get-ChildItem 'D:\\\\workinghard\\\\dearfile.greeting\\\\.agents\\\\skills\\\\impeccable\\\\scripts' -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })",
       "Bash(node \".agents/skills/impeccable/scripts/load-context.mjs\")",
-      "PowerShell(Remove-Item *)"
+      "PowerShell(Remove-Item *)",
+      "Bash(timeout 12 powershell *)",
+      "Bash(netstat -ano)",
+      "Bash(findstr :3001)",
+      "Bash(Get-Process -Id 22964 -ErrorAction SilentlyContinue)",
+      "Bash(Format-List Id,ProcessName,StartTime,Path)",
+      "PowerShell(Get-Process *)"
     ]
   }
 }

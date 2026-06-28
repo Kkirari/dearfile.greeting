@@ -5,7 +5,7 @@ export const LINE_OA_URL = "https://line.me/R/ti/p/%40297ybspj";
 export const CONTACT_EMAIL = "hello@dearfile.app";
 
 interface DictShape {
-  nav: { product: string; story: string; contact: string; addLine: string; langLabel: string };
+  nav: { product: string; story: string; guide: string; contact: string; addLine: string; langLabel: string };
   hero: {
     eyebrow: string;
     titleA: string;
@@ -18,6 +18,16 @@ interface DictShape {
     stat2Label: string; stat2Value: string;
     stat3Label: string; stat3Value: string;
     postmark: string;
+  };
+  guide: {
+    backHome: string;
+    readTime: string;
+    hero: { eyebrow: string; title: string; lede: string };
+    stepsEyebrow: string;
+    stepsTitle: string;
+    steps: { n: string; tag: string; title: string; body: string; tips: string[] }[];
+    faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
+    cta: { eyebrow: string; title: string; body: string; button: string };
   };
   about: { eyebrow: string; title: string; body: string; tag1: string; tag2: string; tag3: string };
   features: {
@@ -56,6 +66,7 @@ export const dict: Record<Lang, DictShape> = {
     nav: {
       product:  "ฟีเจอร์",
       story:    "เรื่องราว",
+      guide:    "คู่มือ",
       contact:  "ติดต่อ",
       addLine:  "เพิ่มเพื่อนใน LINE",
       langLabel:"EN",
@@ -66,7 +77,7 @@ export const dict: Record<Lang, DictShape> = {
       titleB:    "ของคุณ",
       titleC:    "อยู่ใน LINE",
       lede:      "DearFile เป็นพื้นที่จัดเก็บไฟล์ส่วนตัวที่อยู่ใน LINE OA ของคุณ — อัปโหลดรูป เอกสาร ใบเสร็จ แล้วให้ AI ตั้งชื่อให้อัตโนมัติ ไม่ต้องมาคิดเอง",
-      ctaPrimary:"เพิ่ม DearFile ใน LINE",
+      ctaPrimary:"สอนใช้ DearFile",
       ctaSecondary:"ดูว่าใช้งานยังไง",
       stat1Label:"ตั้งชื่อไฟล์ให้คุณ",
       stat1Value:"อัตโนมัติ",
@@ -138,11 +149,107 @@ export const dict: Record<Lang, DictShape> = {
       ],
       aiHint: "AI เสนอชื่อ — receipt_lunch_11-5-26.jpg",
     },
+    guide: {
+      backHome: "← กลับหน้าแรก",
+      readTime: "อ่าน 5 นาที",
+      hero: {
+        eyebrow: "คู่มือ DearFile",
+        title:   "เริ่มใช้ DearFile ใน 5 นาที",
+        lede:    "คู่มือฉบับย่อ — เพิ่มเพื่อน LINE, ส่งไฟล์เข้าตู้เก็บ, แล้วปล่อยให้ AI ตั้งชื่อและจัดเรียงให้ทุกอย่างอยู่ในที่ของมัน",
+      },
+      stepsEyebrow: "ห้าขั้นตอน",
+      stepsTitle:   "เริ่มต้นใช้งานเป็นขั้นเป็นตอน",
+      steps: [
+        {
+          n: "01",
+          tag: "เริ่มต้น",
+          title: "เพิ่ม DearFile เป็นเพื่อนใน LINE",
+          body:  "แตะปุ่มเพิ่มเพื่อน หรือสแกน QR เพื่อเพิ่ม DearFile OA เข้าในรายชื่อเพื่อน LINE ของคุณ",
+          tips: [
+            "ค้นหา @297ybspj ในแถบค้นหาเพื่อน LINE ก็ได้",
+            "ไม่มีค่าใช้จ่ายในการเพิ่มเพื่อน",
+          ],
+        },
+        {
+          n: "02",
+          tag: "เปิดตู้เก็บ",
+          title: "แตะลิงก์ในแชทเพื่อเปิด LIFF",
+          body:  "หลังเพิ่มเพื่อน DearFile จะส่งข้อความต้อนรับพร้อมลิงก์เปิดตู้เก็บไฟล์ — แตะลิงก์เพื่อเปิดแอปภายใน LINE ทันที",
+          tips: [
+            "ไม่ต้องดาวน์โหลดแอปใหม่",
+            "เปิด LIFF ครั้งแรกจะขออนุญาตเข้าถึงข้อมูล LINE ของคุณ",
+          ],
+        },
+        {
+          n: "03",
+          tag: "อัปโหลด",
+          title: "ส่งรูป เอกสาร หรือใบเสร็จเข้าตู้",
+          body:  "ในตู้เก็บไฟล์ แตะปุ่มอัปโหลด เลือกไฟล์จากเครื่องของคุณ — รองรับทั้งรูปภาพ, PDF, สกรีนช็อต และเอกสาร",
+          tips: [
+            "สามารถอัปโหลดทีละหลายไฟล์ได้",
+            "ขนาดสูงสุดต่อไฟล์: 25 MB",
+          ],
+        },
+        {
+          n: "04",
+          tag: "AI จัดให้",
+          title: "ให้ Claude อ่านและตั้งชื่อให้",
+          body:  "ทันทีที่อัปโหลด AI จะอ่าน EXIF และเนื้อหาไฟล์ แล้วเสนอชื่อใหม่ในรูปแบบ category_topic_date — ชัดเจน ค้นหาง่าย",
+          tips: [
+            "ยอมรับชื่อที่ AI เสนอ หรือพิมพ์แก้เองได้",
+            "AI ใช้ Claude Haiku — เร็วและประหยัด",
+          ],
+        },
+        {
+          n: "05",
+          tag: "จัดเก็บ + แชร์",
+          title: "จัดโฟลเดอร์และแชร์กลับใน LINE",
+          body:  "สร้างโฟลเดอร์ตามใจ เลือกสีและไอคอน ลากไฟล์เข้าได้เลย — เมื่อต้องการแชร์ แค่แตะเดียวก็ส่งกลับเข้าแชท LINE ได้",
+          tips: [
+            "ค้นหาไฟล์ด้วยชื่อหรือแท็ก",
+            "แชร์ได้ทั้งแบบเดี่ยวและแบบหลายไฟล์พร้อมกัน",
+          ],
+        },
+      ],
+      faq: {
+        eyebrow: "คำถามที่พบบ่อย",
+        title:   "เรื่องที่คนถามกันบ่อย",
+        items: [
+          {
+            q: "ไฟล์ของฉันปลอดภัยแค่ไหน?",
+            a: "ไฟล์เข้ารหัสตอนเก็บ (encryption at rest) และโอนผ่าน HTTPS เท่านั้น — มีแต่บัญชี LINE ของคุณที่เข้าถึงได้",
+          },
+          {
+            q: "รองรับไฟล์ประเภทไหนบ้าง?",
+            a: "รูปภาพ (JPG, PNG, HEIC), เอกสาร (PDF, DOCX), สกรีนช็อต, สเปรดชีต (XLSX, CSV) — เพิ่มประเภทอื่นเรื่อย ๆ",
+          },
+          {
+            q: "มีพื้นที่จัดเก็บเท่าไหร่? ใช้ฟรีได้มั้ย?",
+            a: "ใช้งานฟรี 2 GB — เพียงพอสำหรับใบเสร็จ เอกสารส่วนตัว และรูปสำคัญหลายร้อยไฟล์ ถ้าต้องการมากกว่านี้มีแพ็คเกจเสริมรายเดือน",
+          },
+          {
+            q: "ถ้าฉันออกจาก LINE จะเกิดอะไรขึ้นกับไฟล์?",
+            a: "ไฟล์ยังอยู่ — ตราบใดที่บัญชี LINE ของคุณยังใช้งานได้ คุณก็เข้าถึง DearFile ได้เสมอ",
+          },
+          {
+            q: "AI เก็บข้อมูลไฟล์ฉันไว้มั้ย?",
+            a: "AI อ่านไฟล์เพื่อตั้งชื่อในตอนนั้น แล้วลบทิ้ง — เราใช้ Claude API แบบไม่เก็บข้อมูล (zero retention)",
+          },
+        ],
+      },
+      cta: {
+        eyebrow: "พร้อมเริ่มแล้ว",
+        title:   "เพิ่ม DearFile แล้วลองด้วยตัวเอง",
+        body:    "ใช้เวลาไม่ถึงหนึ่งนาที — เพิ่มเป็นเพื่อน LINE แล้วส่งไฟล์แรกได้เลย",
+        button:  "เพิ่มเพื่อนใน LINE",
+      },
+    },
   },
   en: {
     nav: {
       product:  "Features",
       story:    "Story",
+      guide:    "Guide",
       contact:  "Contact",
       addLine:  "Add on LINE",
       langLabel:"ไทย",
@@ -153,7 +260,7 @@ export const dict: Record<Lang, DictShape> = {
       titleB:    "for your files,",
       titleC:    "kept inside LINE.",
       lede:      "DearFile is a personal cloud locker living inside your LINE OA. Drop in photos, receipts, and documents — Claude reads each file and gives it a clear name, so future-you can actually find it again.",
-      ctaPrimary:"Add DearFile on LINE",
+      ctaPrimary:"Read the guide",
       ctaSecondary:"See how it works",
       stat1Label:"Filenames written by",
       stat1Value:"Claude AI",
@@ -224,6 +331,101 @@ export const dict: Record<Lang, DictShape> = {
         { name: "document_invoice-q1_22-4-26.pdf", meta: "PDF · 412 KB · Yesterday" },
       ],
       aiHint: "AI suggests — receipt_lunch_11-5-26.jpg",
+    },
+    guide: {
+      backHome: "← Back home",
+      readTime: "5-minute read",
+      hero: {
+        eyebrow: "DearFile guide",
+        title:   "Get going with DearFile in 5 minutes",
+        lede:    "A short guide — add the LINE friend, drop in your first file, then let Claude name it and tuck it into the right folder. That's the whole thing.",
+      },
+      stepsEyebrow: "Five steps",
+      stepsTitle:   "From zero to organised",
+      steps: [
+        {
+          n: "01",
+          tag: "Start",
+          title: "Add DearFile as a LINE friend",
+          body:  "Tap the add-friend button or scan the QR code to add the DearFile OA into your LINE friends list.",
+          tips: [
+            "Or search @297ybspj in LINE's friend-search bar",
+            "Adding a friend is free",
+          ],
+        },
+        {
+          n: "02",
+          tag: "Open locker",
+          title: "Tap the chat link to open the LIFF app",
+          body:  "Right after adding, DearFile sends a welcome message with a link to your locker — tap it and the app opens inside LINE instantly.",
+          tips: [
+            "No separate app to download",
+            "First-time LIFF will ask for permission to access your LINE profile",
+          ],
+        },
+        {
+          n: "03",
+          tag: "Upload",
+          title: "Send a photo, receipt, or document",
+          body:  "Inside the locker, tap the upload button and pick a file — DearFile supports images, PDFs, screenshots, and most document types.",
+          tips: [
+            "Multi-file upload is supported",
+            "Maximum size: 25 MB per file",
+          ],
+        },
+        {
+          n: "04",
+          tag: "AI sorts",
+          title: "Let Claude read and rename it",
+          body:  "The moment you upload, AI reads the file's EXIF and content, then suggests a clear category_topic_date filename so future-you can actually find it.",
+          tips: [
+            "Accept the suggested name or type your own",
+            "AI runs on Claude Haiku — fast and inexpensive",
+          ],
+        },
+        {
+          n: "05",
+          tag: "Organise + share",
+          title: "Drop into folders, share back in chat",
+          body:  "Create folders, pick a color and icon, drag files in. When you need to share, one tap sends a file straight into a LINE chat.",
+          tips: [
+            "Search by name or by tag",
+            "Multi-select to share several files at once",
+          ],
+        },
+      ],
+      faq: {
+        eyebrow: "FAQ",
+        title:   "Things people usually ask",
+        items: [
+          {
+            q: "How safe are my files?",
+            a: "Files are encrypted at rest and only transit over HTTPS. Only your LINE account can access them.",
+          },
+          {
+            q: "Which file types are supported?",
+            a: "Images (JPG, PNG, HEIC), documents (PDF, DOCX), screenshots, and spreadsheets (XLSX, CSV) — with more being added.",
+          },
+          {
+            q: "How much storage? Is it free?",
+            a: "Free up to 2 GB — enough for hundreds of receipts, personal documents, and important photos. Larger plans are available monthly.",
+          },
+          {
+            q: "What happens to my files if I sign out of LINE?",
+            a: "They stay put — as long as your LINE account is active, DearFile is accessible to you.",
+          },
+          {
+            q: "Does the AI keep my file data?",
+            a: "AI reads your file once to name it, then discards it. We use Claude with zero-retention configuration.",
+          },
+        ],
+      },
+      cta: {
+        eyebrow: "Ready to start",
+        title:   "Add DearFile and try it yourself",
+        body:    "Takes under a minute — add the LINE friend, send your first file, and you're set.",
+        button:  "Add on LINE",
+      },
     },
   },
 };

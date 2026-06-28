@@ -1,12 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Sarabun, Fraunces } from "next/font/google";
+import { Noto_Sans_Thai, Fraunces } from "next/font/google";
 import { LangProvider } from "@/components/lang-provider";
+import { Ambient } from "@/components/ambient";
+import { CursorAccent } from "@/components/cursor-accent";
 import "./globals.css";
 
-const sarabun = Sarabun({
+// Primary Thai face — modern, no-loop. Noto Sans Thai has wide weight range,
+// excellent vowel/tone-mark metrics, and a clean Latin fallback so we don't
+// need to ship a second font for in-line Latin words.
+const notoThai = Noto_Sans_Thai({
   subsets: ["thai", "latin"],
-  weight: ["500", "700", "800"],
-  variable: "--font-sarabun",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-thai",
   display: "swap",
 });
 
@@ -39,10 +44,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="th" className={`${sarabun.variable} ${fraunces.variable}`}>
+    <html lang="th" className={`${notoThai.variable} ${fraunces.variable}`}>
       <body className="min-h-screen flex flex-col">
         <LangProvider>
+          <Ambient />
           <div className="relative z-10 flex min-h-screen flex-col">{children}</div>
+          <CursorAccent />
         </LangProvider>
       </body>
     </html>

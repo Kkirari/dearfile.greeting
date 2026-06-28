@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Wordmark } from "./wordmark";
 import { useLang } from "./lang-provider";
 import { LINE_OA_URL } from "@/lib/copy";
@@ -26,14 +27,15 @@ export function Nav() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <a href="#top" className="-ml-1 rounded-md p-1 transition-opacity hover:opacity-80">
+        <Link href="/" className="-ml-1 rounded-md p-1 transition-opacity hover:opacity-80">
           <Wordmark size={32} />
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-7 md:flex">
-          <a href="#features" className="t-body text-ink-soft transition-colors hover:text-ink">{tr.nav.product}</a>
-          <a href="#story" className="t-body text-ink-soft transition-colors hover:text-ink">{tr.nav.story}</a>
-          <a href="#contact" className="t-body text-ink-soft transition-colors hover:text-ink">{tr.nav.contact}</a>
+          <a href="/#features" className="t-body text-ink-soft transition-colors hover:text-ink">{tr.nav.product}</a>
+          <a href="/#story" className="t-body text-ink-soft transition-colors hover:text-ink">{tr.nav.story}</a>
+          <Link href="/guide" className="t-body text-ink-soft transition-colors hover:text-ink">{tr.nav.guide}</Link>
+          <a href="/#contact" className="t-body text-ink-soft transition-colors hover:text-ink">{tr.nav.contact}</a>
         </nav>
 
         <div className="flex items-center gap-2.5">

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useLang } from "./lang-provider";
 import { Wordmark } from "./wordmark";
 
@@ -17,9 +18,10 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <a href="#features" className="t-caption font-bold text-ink-soft transition-colors hover:text-ink">{tr.nav.product}</a>
-          <a href="#story" className="t-caption font-bold text-ink-soft transition-colors hover:text-ink">{tr.nav.story}</a>
-          <a href="#contact" className="t-caption font-bold text-ink-soft transition-colors hover:text-ink">{tr.nav.contact}</a>
+          <a href="/#features" className="t-caption font-bold text-ink-soft transition-colors hover:text-ink">{tr.nav.product}</a>
+          <a href="/#story" className="t-caption font-bold text-ink-soft transition-colors hover:text-ink">{tr.nav.story}</a>
+          <Link href="/guide" className="t-caption font-bold text-ink-soft transition-colors hover:text-ink">{tr.nav.guide}</Link>
+          <a href="/#contact" className="t-caption font-bold text-ink-soft transition-colors hover:text-ink">{tr.nav.contact}</a>
         </div>
 
         <p className="t-caption text-muted tnum">© {year} DearFile · {tr.footer.rights}</p>

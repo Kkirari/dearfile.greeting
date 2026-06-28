@@ -1,11 +1,13 @@
 import { Nav } from "@/components/nav";
 import { Hero } from "@/components/hero";
+import { FilenameMarquee } from "@/components/filename-marquee";
 import { About } from "@/components/about";
 import { Features } from "@/components/features";
 import { HowItWorks } from "@/components/how-it-works";
 import { CTA } from "@/components/cta";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
+import { SectionScroller } from "@/components/section-scroller";
 
 export default function HomePage() {
   return (
@@ -13,6 +15,7 @@ export default function HomePage() {
       <Nav />
       <main className="flex-1">
         <Hero />
+        <FilenameMarquee />
         <About />
         <Features />
         <HowItWorks />
@@ -20,6 +23,7 @@ export default function HomePage() {
         <Contact />
       </main>
       <Footer />
+      <SectionScroller />
     </>
   );
 }

@@ -7,18 +7,18 @@
  * single lavender-mauve accent and one warm clay accent reserved for postage.
  */
 @theme {
-  --color-paper:        #f4f3ee;   /* page background — warm cream */
-  --color-paper-deep:   #ece9df;   /* slightly recessed surfaces */
-  --color-ink:          #4a4036;   /* primary text */
-  --color-ink-soft:     #6b5e52;   /* body copy */
-  --color-card:         #fbfaf6;   /* elevated surfaces */
-  --color-line:         #e0d8cc;   /* borders */
-  --color-muted:        #b0a396;   /* secondary text */
-  --color-accent:       #9b869c;   /* lavender-mauve — the brand */
-  --color-accent-deep:  #6f5b72;   /* deeper variant for contrast */
-  --color-accent-soft:  #efe8ee;   /* lavender wash */
-  --color-postage:      #b8553f;   /* postal stamp clay — single sharp accent */
-  --color-stitch:       #cabba9;   /* dotted "envelope" stitch lines */
+  --color-paper:        #f4f3ee;
+  --color-paper-deep:   #ece9df;
+  --color-ink:          #4a4036;
+  --color-ink-soft:     #6b5e52;
+  --color-card:         #fbfaf6;
+  --color-line:         #e0d8cc;
+  --color-muted:        #b0a396;
+  --color-accent:       #9b869c;
+  --color-accent-deep:  #6f5b72;
+  --color-accent-soft:  #efe8ee;
+  --color-postage:      #b8553f;
+  --color-stitch:       #cabba9;
 
   --color-dark-paper:   #1c1a18;
   --color-dark-ink:     #e8ddd4;
@@ -26,8 +26,8 @@
   --color-dark-line:    #3a3430;
   --color-dark-muted:   #8c7f74;
 
-  --font-sans: var(--font-sarabun), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), "Sarabun", ui-serif, Georgia, serif;
+  --font-sans: var(--font-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), var(--font-thai), ui-serif, Georgia, serif;
 
   --radius-sm: 0.5rem;
   --radius-md: 0.875rem;
@@ -38,13 +38,35 @@
   --shadow-paper: 0 1px 0 rgba(74, 64, 54, 0.04), 0 18px 40px -28px rgba(74, 64, 54, 0.25);
   --shadow-stamp: 0 14px 30px -16px rgba(184, 85, 63, 0.45);
   --shadow-card:  0 1px 0 rgba(74, 64, 54, 0.04), 0 10px 30px -22px rgba(74, 64, 54, 0.35);
+
+  /* Standard easings. Used by .rise/.rise-on-view + transitions. */
+  --ease-out-expo:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart:  cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-soft:       cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-/* ── Editorial type scale ──────────────────────────────────────────────────
- * Serif display (Fraunces) for English headlines paired with Sarabun for body
- * and Thai. The :lang(th) variant swaps display lines to Sarabun extrabold so
- * Thai never falls back to Latin glyphs in a serif face.
+/* Section advancement is driven by JS (<SectionScroller />). CSS
+ * scroll-behavior MUST stay `auto` here — `smooth` makes the browser
+ * re-interpolate every rAF scrollTo target, which fights the JS animation
+ * and produces a jerky "warp" between sections. Anchor-link smoothness is
+ * handled by SectionScroller's click interceptor instead.
  */
+html { scroll-behavior: auto; scroll-padding-top: 4rem; }
+
+/* Snap section: each major section fills the viewport, content vertically
+ * centered. SectionScroller queries `.snap-section` to know which sections to
+ * advance between on wheel/key/touch.
+ */
+.snap-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+.snap-section > * { width: 100%; }
+
+/* ── Editorial type scale ──────────────────────────────────────────────────*/
 .t-eyebrow  { font-size: 11px; line-height: 1.3;  font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
 .t-caption  { font-size: 12px; line-height: 1.4;  font-weight: 500; }
 .t-body     { font-size: 15px; line-height: 1.6;  font-weight: 500; }
@@ -54,10 +76,37 @@
 .t-display  { font-family: var(--font-display); font-size: clamp(40px, 6.6vw, 84px); line-height: 0.98; font-weight: 400; letter-spacing: -0.028em; }
 .t-display-italic { font-style: italic; font-variation-settings: "SOFT" 100, "opsz" 144; }
 
-/* Thai falls back to Sarabun extrabold; serif italics don't carry Thai. */
-:lang(th) .t-display,
-:lang(th) .t-title { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.012em; }
-:lang(th) .t-caption { font-size: 13px; }
+/* Thai needs vertical room for tone marks (◌่ ◌้ ◌๊ ◌๋) above and vowels
+ * (◌ุ ◌ู ◌ฺ) below — the tight English line-heights and negative tracking
+ * cause marks to collide with adjacent lines and with each other. We override
+ * with neutral tracking and breathing line-height for every display surface.
+ */
+:lang(th) .t-display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+:lang(th) .t-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+:lang(th) .t-lede   { line-height: 1.75; }
+:lang(th) .t-body   { line-height: 1.75; }
+:lang(th) .t-strong { line-height: 1.5;  letter-spacing: 0; }
+:lang(th) .t-caption { font-size: 13px; line-height: 1.55; }
+:lang(th) .t-eyebrow { letter-spacing: 0.1em; }
+
+/* Tailwind utility overrides — applied across the project for any element
+ * that opts into tight Latin tracking/leading. For Thai we reset them so
+ * marks stay visually separated from their base characters and neighbouring
+ * lines. Catches feature/step h3s, hero stat values, etc. without per-file
+ * branching.
+ */
+:lang(th) .tracking-tight { letter-spacing: 0; }
+:lang(th) .leading-tight  { line-height: 1.45; }
 
 .tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "ss01"; }
 
@@ -68,14 +117,12 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  /* Paper warmth: two soft radial washes + a fine grain layer. */
   background-image:
     radial-gradient(ellipse 70% 50% at 12% 0%,  rgba(155, 134, 156, 0.10) 0%, transparent 60%),
     radial-gradient(ellipse 60% 60% at 92% 100%, rgba(184, 85, 63, 0.06) 0%, transparent 65%),
     radial-gradient(ellipse 50% 40% at 50% 50%, rgba(176, 163, 150, 0.05) 0%, transparent 70%);
 }
 
-/* Subtle paper grain overlaid on the whole document. */
 body::before {
   content: "";
   position: fixed;
@@ -92,7 +139,6 @@ body::before {
 
 /* ── Decorative primitives ─────────────────────────────────────────────────*/
 
-/* Envelope stitch — dashed perimeter for hero card / contact card. */
 .stitch {
   background-image:
     repeating-linear-gradient(  0deg, var(--color-stitch) 0 6px, transparent 6px 12px),
@@ -104,7 +150,6 @@ body::before {
   background-repeat: no-repeat;
 }
 
-/* Postal stamp — serrated edges via radial-gradient mask. */
 .stamp {
   --teeth: 6px;
   -webkit-mask-image:
@@ -117,11 +162,9 @@ body::before {
   mask-position: -1px -1px;
 }
 
-/* "Hand-stamped" rotation utility. */
 .tilt-l { transform: rotate(-2.6deg); }
 .tilt-r { transform: rotate(2.4deg); }
 
-/* Hairline rule with a centered round dot — section divider. */
 .rule-dotted {
   display: flex; align-items: center; gap: 0.75rem;
   color: var(--color-muted);
@@ -135,48 +178,285 @@ body::before {
 
 /* ── Animations ────────────────────────────────────────────────────────────*/
 @keyframes rise {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes rise-soft {
+  0%   { opacity: 0; transform: translateY(10px); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0); }
 }
 @keyframes fade-in {
   from { opacity: 0; } to { opacity: 1; }
 }
 @keyframes float-slow {
   0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
-  50%      { transform: translateY(-6px) rotate(var(--r, 0deg)); }
+  50%      { transform: translateY(-8px) rotate(var(--r, 0deg)); }
+}
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
 }
 @keyframes shimmer-postmark {
-  0%, 100% { opacity: 0.9; }
+  0%, 100% { opacity: 0.85; }
   50%      { opacity: 1; }
 }
-@keyframes draw {
-  from { stroke-dashoffset: 100; }
-  to   { stroke-dashoffset: 0; }
+@keyframes wobble {
+  0%, 100% { transform: rotate(2.4deg); }
+  25%      { transform: rotate(-1.6deg) translateY(-2px); }
+  50%      { transform: rotate(3.4deg); }
+  75%      { transform: rotate(-0.8deg) translateY(-1px); }
+}
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1);   opacity: 0.9; }
+  50%      { transform: scale(1.5); opacity: 0; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes shine {
+  0%   { transform: translateX(-120%) skewX(-12deg); opacity: 0; }
+  20%  { opacity: 0.55; }
+  100% { transform: translateX(220%)  skewX(-12deg); opacity: 0; }
+}
+@keyframes ink-draw {
+  from { stroke-dashoffset: 220; opacity: 0; }
+  to   { stroke-dashoffset: 0;   opacity: 1; }
+}
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75%      { opacity: 0; }
 }
 
-.rise         { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.rise-on-view { opacity: 0; transform: translateY(14px); transition: opacity .7s, transform .7s; transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
-.rise-on-view.in-view { opacity: 1; transform: translateY(0); }
-.fade-in      { animation: fade-in 0.7s ease-out both; }
-.float-slow   { animation: float-slow 6s ease-in-out infinite; }
-.postmark     { animation: shimmer-postmark 4s ease-in-out infinite; }
+/* Ambient background drift — long, lazy, desynced paths so marks never tile. */
+@keyframes drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25%      { transform: translate3d(22px, -18px, 0) rotate(3deg); }
+  50%      { transform: translate3d(6px, -32px, 0) rotate(-2deg); }
+  75%      { transform: translate3d(-20px, -12px, 0) rotate(2deg); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
+  33%      { transform: translate3d(-24px, 16px, 0) rotate(-4deg); }
+  66%      { transform: translate3d(18px, 22px, 0) rotate(3deg); }
+}
+@keyframes drift-c {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(2deg); }
+  50%      { transform: translate3d(30px, 14px, 0) rotate(-3deg); }
+}
+@keyframes drift-d {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+  40%      { transform: translate3d(-16px, -24px, 0) rotate(3deg); }
+  80%      { transform: translate3d(22px, 10px, 0) rotate(-4deg); }
+}
 
-/* Stagger helpers */
-.delay-1 { animation-delay: 0.06s; transition-delay: 0.06s; }
-.delay-2 { animation-delay: 0.14s; transition-delay: 0.14s; }
-.delay-3 { animation-delay: 0.24s; transition-delay: 0.24s; }
-.delay-4 { animation-delay: 0.34s; transition-delay: 0.34s; }
-.delay-5 { animation-delay: 0.44s; transition-delay: 0.44s; }
+/* Conic ring that orbits the phone — barely visible, but adds living warmth. */
+@keyframes spin-soft { to { transform: rotate(360deg); } }
+
+/* Slow chest-rise for the giant "Dear" backdrop letters on the CTA card. */
+@keyframes breathe {
+  0%, 100% { transform: scale(1)    translateY(0);    opacity: 0.07; }
+  50%      { transform: scale(1.03) translateY(-4px); opacity: 0.11; }
+}
+
+/* Tiny in-and-out sparkles — staggered via inline animation-delay. */
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50%      { opacity: 1; transform: scale(1)   rotate(20deg); }
+}
+
+/* Horizontal "drawn-in" rail. Triggered by adding .in-view from JS. */
+@keyframes rail-draw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* SVG stroke path draw — needs stroke-dasharray on the path itself. */
+@keyframes path-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Slow ambient color shift on the hero glow so it doesn't feel inert. */
+@keyframes hue-drift {
+  0%, 100% { filter: hue-rotate(0deg);   opacity: 0.85; }
+  50%      { filter: hue-rotate(-12deg); opacity: 1; }
+}
+
+/* Smoother defaults: ease-out-expo, longer duration for entrance reveals. */
+.rise         { animation: rise 0.85s var(--ease-out-expo) both; }
+.rise-on-view { opacity: 0; transform: translateY(18px); transition: opacity .85s var(--ease-out-expo), transform .85s var(--ease-out-expo); }
+.rise-on-view.in-view { opacity: 1; transform: translateY(0); }
+.fade-in      { animation: fade-in 0.85s var(--ease-soft) both; }
+
+/* Phone shell breath */
+.float-slow   { animation: float-slow 7s ease-in-out infinite; }
+.float-soft   { animation: float-soft 5.5s ease-in-out infinite; }
+
+/* Postmark idle shimmer + jiggle on hover */
+.postmark     { animation: shimmer-postmark 4s ease-in-out infinite; transition: transform 0.4s var(--ease-out-quart); }
+.postmark:hover { animation: wobble 0.7s ease-in-out 1; }
+
+/* Pulsing accent dot — used as the live "via LINE" indicator. */
+.dot-pulse { position: relative; }
+.dot-pulse::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  animation: pulse-dot 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+/* Marquee track — must be 2× content width with duplicated children. */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: marquee 48s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+/* Diagonal sheen sweep on hover — applied to feature cards. */
+.card-shine { position: relative; overflow: hidden; isolation: isolate; }
+.card-shine::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 35%;
+  background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.75) 50%, transparent 75%);
+  transform: translateX(-120%) skewX(-12deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.card-shine:hover::after { animation: shine 1.1s var(--ease-out-quart); }
+
+/* Hero word-by-word entrance. Each .word inherits --i for stagger. */
+.word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(28px);
+  animation: rise-soft 0.95s var(--ease-out-expo) both;
+  animation-delay: calc(0.06s + var(--i, 0) * 0.085s);
+}
+
+/* Caret / blinking cursor for filenames */
+.caret { animation: blink 1.1s steps(2, end) infinite; }
+
+/* ── Ambient drift helpers ─────────────────────────────────────────────────
+ * Used by <Ambient />. Each variant is a different easing curve and tempo so
+ * the marks never lock into the same rhythm — gives the page a living "breath".
+ */
+.drift-a { animation: drift-a 24s ease-in-out infinite; }
+.drift-b { animation: drift-b 31s ease-in-out infinite; }
+.drift-c { animation: drift-c 37s ease-in-out infinite; }
+.drift-d { animation: drift-d 44s ease-in-out infinite; }
+
+.spin-soft     { animation: spin-soft 38s linear infinite; }
+.breathe       { animation: breathe 7s ease-in-out infinite; }
+.hue-drift     { animation: hue-drift 11s ease-in-out infinite; }
+.twinkle       { animation: twinkle 3.6s ease-in-out infinite both; }
+
+/* Rail draw — pin transform-origin to the left so it pours out from the
+ * first medallion. Trigger by adding .in-view from an IntersectionObserver. */
+.rail-draw {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1.6s var(--ease-out-expo);
+}
+.rail-draw.in-view { transform: scaleX(1); }
+
+/* SVG signature path — Reveal-style: stroke is hidden until .in-view flips
+ * the dashoffset down to zero, drawing the ink across the line. */
+.path-draw {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  transition: stroke-dashoffset 2.2s var(--ease-out-expo);
+}
+.path-draw.in-view { stroke-dashoffset: 0; }
+
+/* Mask reveal — "ink resolving into focus": text starts blurred, lifted, and
+ * transparent, then settles into place. Chosen over a clip-path wipe because
+ * it reads instantly even on short headlines and works across Sarabun + Fraunces
+ * without descender-clipping headaches.
+ */
+.mask-reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  filter: blur(10px);
+  transition:
+    opacity 1.1s var(--ease-out-expo),
+    transform 1.1s var(--ease-out-expo),
+    filter 1.1s var(--ease-out-expo);
+  will-change: opacity, transform, filter;
+}
+.mask-reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Cursor accent — soft tint dot that follows the mouse with a lerp.
+ * Grows into a thin ring when hovering interactive elements so users feel
+ * the affordance without occluding the underlying UI. */
+.cursor-accent[data-over="true"] {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+/* Stagger helpers — re-tuned for smoother rhythm. */
+.delay-1 { animation-delay: 0.08s; transition-delay: 0.08s; }
+.delay-2 { animation-delay: 0.18s; transition-delay: 0.18s; }
+.delay-3 { animation-delay: 0.30s; transition-delay: 0.30s; }
+.delay-4 { animation-delay: 0.42s; transition-delay: 0.42s; }
+.delay-5 { animation-delay: 0.54s; transition-delay: 0.54s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise, .rise-on-view, .fade-in, .float-slow, .postmark { animation: none; transition: none; opacity: 1; transform: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .rise-on-view { opacity: 1; transform: none; }
+  .mask-reveal--settled { opacity: 1; transform: none; filter: none; }
+  html { scroll-behavior: auto; }
 }
 
+/* ── Small utilities ───────────────────────────────────────────────────────*/
 /* ── Small utilities ───────────────────────────────────────────────────────*/
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
-/* Focus ring — matches lavender accent */
+/* ── Micro animation helpers ───────────────────────────────────────────────*/
+.micro-rise {
+  transition: transform .35s cubic-bezier(.25,.8,.25,1.2), opacity .35s ease;
+}
+.micro-fade {
+  transition: opacity .4s ease, transform .4s ease;
+}
+.card-lift {
+  transition: transform .45s var(--ease-out-expo), box-shadow .45s ease;
+  will-change: transform;
+}
+.rise-on-view--micro {
+  transition: opacity .55s var(--ease-out-expo), transform .55s var(--ease-out-expo);
+}
+.mask-reveal--settled {
+  transition:
+    opacity 1.05s var(--ease-out-expo),
+    transform 1.05s var(--ease-out-expo),
+    filter 1.05s var(--ease-out-expo);
+  transform: translateY(30px) scale(0.985);
+  opacity: 0;
+  filter: blur(10px);
+}
+.mask-reveal--settled.in-view {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  filter: blur(0);
+}
+
 :where(a, button, [role="button"]):focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
